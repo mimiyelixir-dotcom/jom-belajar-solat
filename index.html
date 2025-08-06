@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Pendidikan Islam - Tahun 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-6 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="text-4xl">🕌</div>
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold">Pembelajaran Pendidikan Islam</h1>
+                        <p class="text-blue-100 text-sm">Tahun 2 - Bidang Ibadah</p>
+                    </div>
+                </div>
+                <div class="text-3xl bounce">⭐</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-center space-x-1 md:space-x-4 py-4">
+                <button onclick="showSection('home')" class="nav-btn bg-blue-500 text-white px-4 py-2 rounded-full font-semibold text-sm md:text-base hover:bg-blue-600 transition-colors">
+                    🏠 Utama
+                </button>
+                <button onclick="showSection('bacaan')" class="nav-btn bg-green-500 text-white px-4 py-2 rounded-full font-semibold text-sm md:text-base hover:bg-green-600 transition-colors">
+                    📖 Bacaan Solat
+                </button>
+                <button onclick="showSection('syarat')" class="nav-btn bg-purple-500 text-white px-4 py-2 rounded-full font-semibold text-sm md:text-base hover:bg-purple-600 transition-colors">
+                    ✅ Syarat Solat
+                </button>
+                <button onclick="showSection('quiz')" class="nav-btn bg-orange-500 text-white px-4 py-2 rounded-full font-semibold text-sm md:text-base hover:bg-orange-600 transition-colors">
+                    🎯 Kuiz
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Home Section -->
+        <section id="home" class="section-content fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Selamat Datang! 🌟</h2>
+                <p class="text-xl text-gray-600 mb-8">Mari belajar tentang solat dengan cara yang menyeronokkan!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white rounded-3xl p-8 shadow-xl card-hover border-l-8 border-green-400">
+                    <div class="text-6xl mb-4 text-center">📖</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Bacaan Dalam Solat</h3>
+                    <p class="text-gray-600 text-center mb-6">Pelajari bacaan-bacaan penting dalam solat seperti Al-Fatihah, takbir, dan doa-doa lain.</p>
+                    <button onclick="showSection('bacaan')" class="w-full bg-green-500 text-white py-3 rounded-full font-semibold hover:bg-green-600 transition-colors">
+                        Mula Belajar 🚀
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-xl card-hover border-l-8 border-purple-400">
+                    <div class="text-6xl mb-4 text-center">✅</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Syarat Sah & Wajib Solat</h3>
+                    <p class="text-gray-600 text-center mb-6">Ketahui syarat-syarat yang perlu dipenuhi sebelum dan semasa menunaikan solat.</p>
+                    <button onclick="showSection('syarat')" class="w-full bg-purple-500 text-white py-3 rounded-full font-semibold hover:bg-purple-600 transition-colors">
+                        Mula Belajar 🚀
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bacaan Solat Section -->
+        <section id="bacaan" class="section-content hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">📖 Bacaan Dalam Solat</h2>
+                <p class="text-lg text-gray-600">Mari pelajari bacaan-bacaan penting dalam solat!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Al-Fatihah -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4 text-center">🤲</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Surah Al-Fatihah</h3>
+                    <div class="bg-green-50 p-4 rounded-lg mb-4">
+                        <p class="text-right text-lg mb-2 font-semibold">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+                        <p class="text-sm text-gray-600">Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang</p>
+                    </div>
+                    <button onclick="showDetail('fatihah')" class="w-full bg-green-500 text-white py-2 rounded-full font-semibold hover:bg-green-600 transition-colors">
+                        Lihat Lengkap
+                    </button>
+                </div>
+
+                <!-- Takbiratul Ihram -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4 text-center">🙌</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Takbiratul Ihram</h3>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                        <p class="text-right text-lg mb-2 font-semibold">اللَّهُ أَكْبَرُ</p>
+                        <p class="text-sm text-gray-600">Allah Maha Besar</p>
+                    </div>
+                    <button onclick="showDetail('takbir')" class="w-full bg-blue-500 text-white py-2 rounded-full font-semibold hover:bg-blue-600 transition-colors">
+                        Lihat Lengkap
+                    </button>
+                </div>
+
+                <!-- Doa Iftitah -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4 text-center">🤲</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Doa Iftitah</h3>
+                    <div class="bg-purple-50 p-4 rounded-lg mb-4">
+                        <p class="text-right text-lg mb-2 font-semibold">اللَّهُ أَكْبَرُ كَبِيرًا وَالْحَمْدُ لِلَّهِ كَثِيرًا</p>
+                    </div>
+                    <button onclick="showDetail('iftitah')" class="w-full bg-purple-500 text-white py-2 rounded-full font-semibold hover:bg-purple-600 transition-colors">
+                        Lihat Lengkap
+                    </button>
+                </div>
+
+                <!-- Ruku -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4 text-center">🙇</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Bacaan Ruku</h3>
+                    <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+                        <p class="text-right text-lg mb-2 font-semibold">سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ</p>
+                    </div>
+                    <button onclick="showDetail('ruku')" class="w-full bg-yellow-500 text-white py-2 rounded-full font-semibold hover:bg-yellow-600 transition-colors">
+                        Lihat Lengkap
+                    </button>
+                </div>
+
+                <!-- Sujud -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4 text-center">🤲</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Bacaan Sujud</h3>
+                    <div class="bg-red-50 p-4 rounded-lg mb-4">
+                        <p class="text-right text-lg mb-2 font-semibold">سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ</p>
+                    </div>
+                    <button onclick="showDetail('sujud')" class="w-full bg-red-500 text-white py-2 rounded-full font-semibold hover:bg-red-600 transition-colors">
+                        Lihat Lengkap
+                    </button>
+                </div>
+
+                <!-- Duduk Antara Sujud -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4 text-center">🤲</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Duduk Antara Sujud</h3>
+                    <div class="bg-pink-50 p-4 rounded-lg mb-4">
+                        <p class="text-right text-lg mb-2 font-semibold">رَبِّ اغْفِرْ لِي وَارْحَمْنِي</p>
+                    </div>
+                    <button onclick="showDetail('duduk')" class="w-full bg-pink-500 text-white py-2 rounded-full font-semibold hover:bg-pink-600 transition-colors">
+                        Lihat Lengkap
+                    </button>
+                </div>
+
+                <!-- Tahiyat -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg card-hover">
+                    <div class="text-4xl mb-4 text-center">☝️</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Bacaan Tahiyat</h3>
+                    <div class="bg-indigo-50 p-4 rounded-lg mb-4">
+                        <p class="text-right text-lg mb-2 font-semibold">التَّحِيَّاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلَّهِ</p>
+                    </div>
+                    <button onclick="showDetail('tahiyat')" class="w-full bg-indigo-500 text-white py-2 rounded-full font-semibold hover:bg-indigo-600 transition-colors">
+                        Lihat Lengkap
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Syarat Solat Section -->
+        <section id="syarat" class="section-content hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">✅ Syarat Sah & Wajib Solat</h2>
+                <p class="text-lg text-gray-600">Ketahui syarat-syarat penting sebelum menunaikan solat!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                <!-- Syarat Sah -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl border-l-8 border-green-400">
+                    <div class="text-center mb-6">
+                        <div class="text-6xl mb-4">✅</div>
+                        <h3 class="text-2xl font-bold text-gray-800">Syarat Sah Solat</h3>
+                        <p class="text-gray-600 mt-2">Syarat yang mesti ada untuk solat diterima</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <div class="text-2xl">🧼</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Bersuci dari Hadath</h4>
+                                <p class="text-sm text-gray-600">Berwuduk atau mandi wajib</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <div class="text-2xl">👕</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Bersuci dari Najis</h4>
+                                <p class="text-sm text-gray-600">Badan, pakaian dan tempat bersih</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <div class="text-2xl">🧕</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Menutup Aurat</h4>
+                                <p class="text-sm text-gray-600">Pakai pakaian yang menutup aurat</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <div class="text-2xl">🧭</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Menghadap Kiblat</h4>
+                                <p class="text-sm text-gray-600">Menghadap ke arah Kaabah</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <div class="text-2xl">⏰</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Masuk Waktu</h4>
+                                <p class="text-sm text-gray-600">Solat pada waktu yang ditetapkan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
+                            <div class="text-2xl">💭</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Mengetahui Niat</h4>
+                                <p class="text-sm text-gray-600">Tahu solat apa yang dikerjakan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Syarat Wajib -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl border-l-8 border-purple-400">
+                    <div class="text-center mb-6">
+                        <div class="text-6xl mb-4">🎯</div>
+                        <h3 class="text-2xl font-bold text-gray-800">Syarat Wajib Solat</h3>
+                        <p class="text-gray-600 mt-2">Syarat untuk wajib menunaikan solat</p>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 p-3 bg-purple-50 rounded-lg">
+                            <div class="text-2xl">☪️</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Beragama Islam</h4>
+                                <p class="text-sm text-gray-600">Menjadi seorang Muslim</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 bg-purple-50 rounded-lg">
+                            <div class="text-2xl">🧠</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Berakal</h4>
+                                <p class="text-sm text-gray-600">Mempunyai akal yang sihat</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3 p-3 bg-purple-50 rounded-lg">
+                            <div class="text-2xl">🎂</div>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Baligh</h4>
+                                <p class="text-sm text-gray-600">Tidak wajib bagi yang belum cukup umur</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="section-content hidden">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">🎯 Kuiz Pembelajaran</h2>
+                <p class="text-lg text-gray-600">Uji pemahaman anda tentang solat!</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-white rounded-3xl p-8 shadow-xl">
+                <div id="quiz-container">
+                    <div class="text-center mb-6">
+                        <div class="text-6xl mb-4">🤔</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Soalan <span id="question-number">1</span> daripada 10</h3>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-6">
+                            <div id="progress-bar" class="bg-blue-500 h-3 rounded-full transition-all duration-300" style="width: 20%"></div>
+                        </div>
+                    </div>
+
+                    <div id="question-container">
+                        <h4 id="question-text" class="text-lg font-semibold text-gray-800 mb-6 text-center">Apakah bacaan yang dibaca ketika ruku?</h4>
+                        
+                        <div class="space-y-3">
+                            <button onclick="selectAnswer(0)" class="answer-btn w-full p-4 text-left bg-gray-50 hover:bg-blue-50 rounded-xl border-2 border-transparent hover:border-blue-300 transition-all">
+                                <span class="font-semibold text-blue-600">A.</span> سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ
+                            </button>
+                            <button onclick="selectAnswer(1)" class="answer-btn w-full p-4 text-left bg-gray-50 hover:bg-blue-50 rounded-xl border-2 border-transparent hover:border-blue-300 transition-all">
+                                <span class="font-semibold text-blue-600">B.</span> سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ
+                            </button>
+                            <button onclick="selectAnswer(2)" class="answer-btn w-full p-4 text-left bg-gray-50 hover:bg-blue-50 rounded-xl border-2 border-transparent hover:border-blue-300 transition-all">
+                                <span class="font-semibold text-blue-600">C.</span> اللَّهُ أَكْبَرُ
+                            </button>
+                            <button onclick="selectAnswer(3)" class="answer-btn w-full p-4 text-left bg-gray-50 hover:bg-blue-50 rounded-xl border-2 border-transparent hover:border-blue-300 transition-all">
+                                <span class="font-semibold text-blue-600">D.</span> التَّحِيَّاتُ لِلَّهِ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="result-container" class="hidden text-center">
+                        <div id="result-icon" class="text-8xl mb-4">🎉</div>
+                        <h3 id="result-title" class="text-2xl font-bold text-gray-800 mb-4">Tahniah!</h3>
+                        <p id="result-text" class="text-lg text-gray-600 mb-6">Anda telah menjawab dengan betul!</p>
+                        <button onclick="nextQuestion()" id="next-btn" class="bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-600 transition-colors">
+                            Soalan Seterusnya
+                        </button>
+                    </div>
+
+                    <div id="final-result" class="hidden text-center">
+                        <div class="text-8xl mb-4">🏆</div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Kuiz Selesai!</h3>
+                        <p class="text-lg text-gray-600 mb-6">Markah anda: <span id="final-score" class="font-bold text-blue-600">0</span>/10</p>
+                        <button onclick="restartQuiz()" class="bg-green-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-green-600 transition-colors mr-4">
+                            Mula Semula
+                        </button>
+                        <button onclick="showSection('home')" class="bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-600 transition-colors">
+                            Kembali ke Utama
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8 mt-16">
+        <div class="container mx-auto px-4 text-center">
+            <div class="text-4xl mb-4">🕌</div>
+            <h3 class="text-xl font-bold mb-2">Pembelajaran Pendidikan Islam</h3>
+            <p class="text-blue-100">Tahun 2 - Bidang Ibadah</p>
+            <p class="text-blue-200 text-sm mt-4">Semoga Allah memberkati pembelajaran kita 🤲</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section-content');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('fade-in');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionName);
+            targetSection.classList.remove('hidden');
+            setTimeout(() => {
+                targetSection.classList.add('fade-in');
+            }, 50);
+            
+            // Update navigation buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-white');
+            });
+        }
+
+        // Quiz functionality
+        const quizQuestions = [
+            {
+                question: "Apakah bacaan yang dibaca ketika ruku?",
+                options: [
+                    "سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ",
+                    "سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ", 
+                    "اللَّهُ أَكْبَرُ",
+                    "التَّحِيَّاتُ لِلَّهِ"
+                ],
+                correct: 0
+            },
+            {
+                question: "Berapa syarat wajib solat yang perlu dipenuhi?",
+                options: ["2", "3", "4", "5"],
+                correct: 1
+            },
+            {
+                question: "Apakah bacaan yang dibaca ketika sujud?",
+                options: [
+                    "سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ",
+                    "سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ",
+                    "اللَّهُ أَكْبَرُ", 
+                    "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ"
+                ],
+                correct: 1
+            },
+            {
+                question: "Antara berikut, yang manakah syarat wajib solat?",
+                options: ["Menghadap kiblat", "Beragama Islam", "Bersuci dari najis", "Masuk waktu"],
+                correct: 1
+            },
+            {
+                question: "Surah apakah yang wajib dibaca dalam setiap rakaat solat?",
+                options: ["Al-Ikhlas", "Al-Fatihah", "An-Nas", "Al-Falaq"],
+                correct: 1
+            },
+            {
+                question: "Apakah takbir yang dibaca untuk memulakan solat?",
+                options: [
+                    "اللَّهُ أَكْبَرُ",
+                    "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+                    "سُبْحَانَ اللَّهِ",
+                    "الْحَمْدُ لِلَّهِ"
+                ],
+                correct: 0
+            },
+            {
+                question: "Antara berikut, yang manakah BUKAN syarat sah solat?",
+                options: ["Bersuci dari hadath", "Beragama Islam", "Menghadap kiblat", "Masuk waktu"],
+                correct: 1
+            },
+            {
+                question: "Berapa kali bacaan ruku perlu dibaca?",
+                options: ["1 kali", "2 kali", "3 kali", "5 kali"],
+                correct: 2
+            },
+            {
+                question: "Apakah syarat wajib solat yang berkaitan dengan umur?",
+                options: ["Berakal", "Baligh", "Beragama Islam", "Mampu"],
+                correct: 1
+            },
+            {
+                question: "Dalam bacaan tahiyat, kita bersaksi bahawa tiada Tuhan melainkan siapa?",
+                options: ["Muhammad", "Allah", "Malaikat", "Nabi"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedAnswer = -1;
+
+        function selectAnswer(answerIndex) {
+            selectedAnswer = answerIndex;
+            
+            // Remove previous selections
+            const answerBtns = document.querySelectorAll('.answer-btn');
+            answerBtns.forEach(btn => {
+                btn.classList.remove('bg-blue-100', 'border-blue-500');
+                btn.classList.add('bg-gray-50');
+            });
+            
+            // Highlight selected answer
+            answerBtns[answerIndex].classList.remove('bg-gray-50');
+            answerBtns[answerIndex].classList.add('bg-blue-100', 'border-blue-500');
+            
+            // Show result after a short delay
+            setTimeout(() => {
+                showResult();
+            }, 500);
+        }
+
+        function showResult() {
+            const question = quizQuestions[currentQuestion];
+            const isCorrect = selectedAnswer === question.correct;
+            
+            if (isCorrect) {
+                score++;
+            }
+            
+            // Hide question container
+            document.getElementById('question-container').classList.add('hidden');
+            
+            // Show result container
+            const resultContainer = document.getElementById('result-container');
+            const resultIcon = document.getElementById('result-icon');
+            const resultTitle = document.getElementById('result-title');
+            const resultText = document.getElementById('result-text');
+            
+            if (isCorrect) {
+                resultIcon.textContent = '🎉';
+                resultTitle.textContent = 'Betul!';
+                resultTitle.className = 'text-2xl font-bold text-green-600 mb-4';
+                resultText.textContent = 'Jawapan anda adalah betul! Syabas!';
+            } else {
+                resultIcon.textContent = '😅';
+                resultTitle.textContent = 'Cuba Lagi!';
+                resultTitle.className = 'text-2xl font-bold text-orange-600 mb-4';
+                resultText.textContent = 'Jawapan yang betul adalah: ' + question.options[question.correct];
+            }
+            
+            resultContainer.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion >= quizQuestions.length) {
+                showFinalResult();
+                return;
+            }
+            
+            // Update progress
+            const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+            document.getElementById('question-number').textContent = currentQuestion + 1;
+            
+            // Load next question
+            loadQuestion();
+            
+            // Hide result container and show question container
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('question-container').classList.remove('hidden');
+            
+            selectedAnswer = -1;
+        }
+
+        function loadQuestion() {
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('question-text').textContent = question.question;
+            
+            const answerBtns = document.querySelectorAll('.answer-btn');
+            answerBtns.forEach((btn, index) => {
+                btn.innerHTML = `<span class="font-semibold text-blue-600">${String.fromCharCode(65 + index)}.</span> ${question.options[index]}`;
+                btn.classList.remove('bg-blue-100', 'border-blue-500');
+                btn.classList.add('bg-gray-50');
+            });
+        }
+
+        function showFinalResult() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('final-result').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            selectedAnswer = -1;
+            
+            document.getElementById('final-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('result-container').classList.add('hidden');
+            document.getElementById('question-container').classList.remove('hidden');
+            
+            document.getElementById('progress-bar').style.width = '20%';
+            document.getElementById('question-number').textContent = '1';
+            
+            loadQuestion();
+        }
+
+        // Detail modal functionality
+        function showDetail(type) {
+            const details = {
+                fatihah: {
+                    title: "Surah Al-Fatihah",
+                    arabic: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ\nالرَّحْمَنِ الرَّحِيمِ\nمَالِكِ يَوْمِ الدِّينِ\nإِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ\nاهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ\nصِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+                    meaning: "Dengan nama Allah Yang Maha Pemurah lagi Maha Penyayang. Segala puji bagi Allah, Tuhan semesta alam. Yang Maha Pemurah lagi Maha Penyayang. Yang menguasai hari pembalasan. Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami meminta pertolongan. Tunjukilah kami jalan yang lurus. Yaitu jalan orang-orang yang telah Engkau beri nikmat kepada mereka, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat."
+                },
+                takbir: {
+                    title: "Takbiratul Ihram",
+                    arabic: "اللَّهُ أَكْبَرُ",
+                    meaning: "Allah Maha Besar"
+                },
+                iftitah: {
+                    title: "Doa Iftitah",
+                    arabic: "اللَّهُ أَكْبَرُ كَبِيرًا، وَالْحَمْدُ لِلَّهِ كَثِيرًا، وَسُبْحَانَ اللَّهِ بُكْرَةً وَأَصِيلاً. وَجَّهْتُ وَجْهِيَ لِلَّذِي فَطَرَ السَّمَاوَاتِ وَالْأَرْضَ حَنِيفًا مُسْلِمًا وَمَا أَنَا مِنَ الْمُشْرِكِينَ. إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ الْعَالَمِينَ، لَا شَرِيكَ لَهُ وَبِذَلِكَ أُمِرْتُ وَأَنَا مِنَ الْمُسْلِمِينَ"
+                },
+                ruku: {
+                    title: "Bacaan Ruku",
+                    arabic: "سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ\n(3 kali)"
+                },
+                sujud: {
+                    title: "Bacaan Sujud",
+                    arabic: "سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ\n(3 kali)"
+                },
+                tahiyat: {
+                    title: "Bacaan Tahiyat",
+                    arabic: "التَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ ِللهِ ، السَّلاَمُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللهِ وَبَرَكاَتُهُ السَّلاَمُ عَلَيْنَا وَعَلَى عِبَادِ اللهِ الصَّالِحِيْنَ . أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ الله وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ الله اَلَّلهُمَّ صَلِّ عَلَي مُحَمّدْ وعلى آلِ مُحَمَّد كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيْمَ وَعَلَى آلِ إِبْرَاهِيْمَ وَبَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيْمَ وَعَلَى آلِ إِبْرَاهِيْمَ فِيْ الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْد"
+                },
+                duduk: {
+                    title: "Duduk Antara Sujud",
+                    arabic: "رَبِّ اغْفِرْ لِي وَارْحَمْنِي وَاجْبُرْنِي وَارْفَعْنِي وَارْزُقْنِي وَاهْدِنِي وَعَافِنِي وَاعْفُ عَنِّي"
+                }
+            };
+            
+            const detail = details[type];
+            if (detail) {
+                // Create modal overlay
+                const modalOverlay = document.createElement('div');
+                modalOverlay.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4';
+                modalOverlay.onclick = function(e) {
+                    if (e.target === modalOverlay) {
+                        document.body.removeChild(modalOverlay);
+                    }
+                };
+                
+                // Create modal content
+                const modalContent = document.createElement('div');
+                modalContent.className = 'bg-white rounded-3xl p-8 max-w-2xl w-full max-h-96 overflow-y-auto shadow-2xl';
+                
+                modalContent.innerHTML = `
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">${detail.title}</h3>
+                        <button onclick="document.body.removeChild(this.closest('.fixed'))" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-6 rounded-2xl mb-6">
+                        <h4 class="font-semibold text-gray-800 mb-3">Bacaan Arab:</h4>
+                        <p class="text-right text-xl leading-relaxed font-semibold text-blue-800" style="line-height: 2;">${detail.arabic.replace(/\n/g, '<br>')}</p>
+                    </div>
+                    
+                    <div class="text-center mt-6">
+                        <button onclick="document.body.removeChild(this.closest('.fixed'))" class="bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-600 transition-colors">
+                            Tutup
+                        </button>
+                    </div>
+                `;
+                
+                modalOverlay.appendChild(modalContent);
+                document.body.appendChild(modalOverlay);
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+            loadQuestion();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96869aa136f93c5f',t:'MTc1NDA2NDYwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
